@@ -1,40 +1,110 @@
-// Copy this code into your Cloudflare Worker script
+// ==========================================
+// L'ORÉAL PARIS BEAUTY ADVISOR
+// SECURE CLOUDFLARE WORKER
+// ==========================================
 
 export default {
   async fetch(request, env) {
+    // CORS configuration
     const corsHeaders = {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-      'Content-Type': 'application/json'
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Content-Type": "application/json",
     };
 
-    // Handle CORS preflight requests
-    if (request.method === 'OPTIONS') {
-      return new Response(null, { headers: corsHeaders });
+    // Helper for JSON responses
+    function jsonResponse(data, status = 200) {
+      return new Response(JSON.stringify(data), {
+        status,
+        headers: corsHeaders,
+      });
     }
 
-    const apiKey = env.OPENAI_API_KEY; // Make sure to name your secret OPENAI_API_KEY in the Cloudflare Workers dashboard
-    const apiUrl = 'https://api.openai.com/v1/chat/completions';
-    const userInput = await request.json();
+    // Handle browser preflight requests
+    if (request.method === "OPTIONS") {
+      return new Response(null, {
+        status: 204,
+        headers: corsHeaders,
+      });
+    }
 
-    const requestBody = {
-      model: 'gpt-4o',
-      messages: userInput.messages,
-      max_completion_tokens: 300,
-    };
+    // Only allow POST requests
+    if (request.method !== "POST") {
+      return jsonResponse(
+        {
+          error: "Method not allowed.",
+        },
+        405,
+      );
+    }
 
-    const response = await fetch(apiUrl, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${apiKey}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(requestBody)
-    });
+    try {
+      // Retrieve securely stored API key
+      const apiKey = env.OPENAI_API_KEY;
 
-    const data = await response.json();
+      if (!apiKey) {
+        return jsonResponse(
+          {
+            error: "OpenAI API key is not configured.",
+          },
+          500,
+        );
+      }
 
-    return new Response(JSON.stringify(data), { headers: corsHeaders });
-  }
+      // Read incoming chatbot messages
+      const userInput = await request.json();
+
+      if (!Array.isArray(userInput.messages)) {
+        return jsonResponse(
+          {
+            error: "Invalid message format.",
+          },
+          400,
+        );
+      }
+
+      // Send request to OpenAI
+      const response = await fetch(
+        "https://api.openai.com/v1/chat/completions",
+        {
+          method: "POST",
+
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+          },
+
+          body: JSON.stringify({
+            model: "gpt-4o",
+            messages: userInput.messages,
+            max_completion_tokens: 500,
+          }),
+        },
+      );
+
+      // Read OpenAI response
+      const data = await response.json();
+
+      // Handle API errors
+      if (!response.ok) {
+        return jsonResponse(
+          {
+            error: data.error?.message || "Unable to connect to OpenAI.",
+          },
+          response.status,
+        );
+      }
+
+      // Return chatbot response
+      return jsonResponse(data);
+    } catch (error) {
+      return jsonResponse(
+        {
+          error: "Something went wrong. Please try again.",
+        },
+        500,
+      );
+    }
+  },
 };
