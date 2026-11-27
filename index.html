@@ -3,118 +3,50 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>L'Oréal Paris | Smart Beauty Advisor</title>
-
-    <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
-      rel="stylesheet"
-    />
-
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-
+    <title>L'Oréal | Routine Builder</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
   </head>
-
   <body>
-    <div class="page-wrapper">
-      <!-- HEADER / BRANDING -->
-      <header class="site-header">
-        <div class="brand-name">L'ORÉAL <span>PARIS</span></div>
+    <header class="site-header">
+      <div class="brand-name">L'ORÉAL</div>
+      <p class="brand-subtitle">Routine Builder</p>
+    </header>
 
-        <p class="brand-slogan">BECAUSE YOU'RE WORTH IT.</p>
+    <main>
+      <section class="toolbar">
+        <div class="search-box"><span class="material-icons">search</span><label class="visually-hidden" for="productSearch">Search products</label><input id="productSearch" type="search" placeholder="Search products..." /></div>
+        <label class="category-box"><span class="material-icons">filter_alt</span><span class="visually-hidden">Category</span><select id="categoryFilter"><option value="all">All Categories</option></select></label>
+      </section>
 
-        <div class="header-divider"></div>
+      <section class="catalog-section" aria-label="Product catalog">
+        <div id="productsContainer" class="products-grid"></div>
+        <button id="showMoreProducts" class="show-more" type="button">Show More Products</button>
+      </section>
 
-        <h1 class="site-title">Your Personal Beauty Advisor</h1>
+      <section class="selected-section">
+        <h2>Selected Products</h2>
+        <div id="selectedProductsList" class="selected-products"></div>
+        <button id="generateRoutine" class="generate-button" type="button"><span class="material-icons">auto_awesome</span> Generate Routine</button>
+      </section>
 
-        <p class="brand-tagline">Discover your beauty. Define your routine.</p>
-      </header>
+      <section class="chatbox">
+        <h2>About Your Routine</h2>
+        <p class="chat-intro">Get personalized advice and answers about your skincare routine.</p>
+        <div id="chatWindow" class="chat-window" aria-live="polite"></div>
+        <form id="chatForm" class="chat-form">
+          <label class="visually-hidden" for="userInput">Ask about your routine</label>
+          <input id="userInput" type="text" placeholder="Ask about your routine..." autocomplete="off" required />
+          <button id="sendBtn" type="submit" aria-label="Send message"><span class="material-icons">send</span></button>
+        </form>
+      </section>
+    </main>
 
-      <!-- MAIN CHAT AREA -->
-      <main>
-        <section class="chatbox">
-          <div class="chat-intro">
-            <p class="welcome-label">WELCOME TO L'ORÉAL PARIS</p>
-
-            <h2>Let's talk beauty.</h2>
-
-            <p>
-              From skincare and makeup to haircare and fragrance, I'm here to
-              help you find products and routines that make you feel confident.
-            </p>
-          </div>
-
-          <!-- CHAT MESSAGES -->
-          <div id="chatWindow" class="chat-window">
-            <div class="message assistant-message">
-              <div class="message-avatar">L</div>
-
-              <div class="message-content">
-                <span class="message-name"> L'Oréal Beauty Advisor </span>
-
-                <div class="message-bubble">
-                  Hello, beautiful! ✨ Welcome to L'Oréal Paris. I'm your
-                  personal beauty advisor. Whether you're looking for a new
-                  skincare routine, makeup recommendations, or haircare advice,
-                  I'm here to help! What would you like to discover today? 💗
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- CHAT INPUT -->
-          <form id="chatForm" class="chat-form">
-            <label for="userInput" class="visually-hidden">
-              Ask your beauty question
-            </label>
-
-            <input
-              id="userInput"
-              name="userInput"
-              type="text"
-              placeholder="Ask me about skincare, makeup, haircare..."
-              autocomplete="off"
-              required
-            />
-
-            <button type="submit" id="sendBtn">
-              <span class="material-icons">send</span>
-              <span class="visually-hidden">Send message</span>
-            </button>
-          </form>
-
-          <p class="chat-disclaimer">
-            Your beauty journey starts here. Recommendations are for
-            informational purposes.
-          </p>
-        </section>
-      </main>
-
-      <!-- FOOTER -->
-      <footer class="site-footer">
-        <div class="footer-brand">L'ORÉAL PARIS</div>
-
-        <p>&copy; 2026 L'Oréal. All rights reserved.</p>
-
-        <nav aria-label="Footer navigation">
-          <a href="https://www.lorealparisusa.com/privacy-policy">
-            Privacy Policy
-          </a>
-
-          <a href="https://www.lorealparisusa.com/"> Official Website </a>
-
-          <a href="https://www.lorealparisusa.com/contact-us"> Contact </a>
-        </nav>
-
-        <p class="footer-note">Because You're Worth It.</p>
-      </footer>
-    </div>
-
-    <!-- CHATBOT JAVASCRIPT -->
+    <footer class="site-footer">
+      <p>© 2026 L'Oréal. All rights reserved.</p>
+      <nav><a href="https://www.lorealparisusa.com/privacy-policy">Privacy Policy</a><a href="https://www.lorealparisusa.com/">Terms of Use</a><a href="https://www.lorealparisusa.com/contact-us">Contact</a></nav>
+    </footer>
     <script src="script.js"></script>
   </body>
 </html>
