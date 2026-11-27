@@ -1,56 +1,79 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>L'Oréal | Smart Routine Builder</title>
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Oréal Smart Routine Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-wrapper">
     <header class="site-header">
-      <a class="brand-name" href="#top" aria-label="L'Oréal Routine Builder home">L'ORÉAL</a>
-      <h1 class="brand-subtitle" id="top">Routine Builder</h1>
+      <p class="brand-mark">L'ORÉAL</p>
+      <p class="eyebrow">BEAUTY TECH • PERSONALIZED CARE</p>
+      <h1>Smart Routine Builder</h1>
+      <p class="intro">Explore products, choose your favorites, and build a routine that fits your needs.</p>
     </header>
 
-    <main>
-      <section class="toolbar" aria-label="Find products">
-        <div class="search-box"><span class="material-icons" aria-hidden="true">search</span><label class="visually-hidden" for="productSearch">Search products</label><input id="productSearch" type="search" placeholder="Search products..." /></div>
-        <label class="category-box"><span class="material-icons" aria-hidden="true">filter_alt</span><span class="visually-hidden">Filter products by category</span><select id="categoryFilter"><option value="all">All Categories</option></select></label>
-        <button id="toggleDirection" class="direction-button" type="button" aria-pressed="false">العربية / RTL</button>
-      </section>
+    <section class="catalog-section" aria-labelledby="exploreHeading">
+      <div class="section-heading">
+        <div><p class="eyebrow">DISCOVER</p><h2 id="exploreHeading">Explore products</h2></div>
+        <span id="productCount" class="count-label">0 products</span>
+      </div>
+      <div class="filter-row">
+        <label class="visually-hidden" for="categoryFilter">Filter by category</label>
+        <select id="categoryFilter">
+          <option value="all">All categories</option>
+          <option value="cleanser">Cleansers</option>
+          <option value="moisturizer">Moisturizers</option>
+          <option value="skincare">Skincare</option>
+          <option value="haircare">Haircare</option>
+          <option value="makeup">Makeup</option>
+          <option value="hair color">Hair color</option>
+          <option value="hair styling">Hair styling</option>
+          <option value="men's grooming">Men's grooming</option>
+          <option value="suncare">Suncare</option>
+          <option value="fragrance">Fragrance</option>
+        </select>
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="productSearch" type="search" placeholder="Search products or brands" autocomplete="off"></label>
+        <button id="directionToggle" class="direction-toggle" type="button" aria-pressed="false">العربية / RTL</button>
+      </div>
+      <div id="productsContainer" class="products-grid" aria-live="polite"></div>
+      <button id="showMoreProducts" class="show-more" type="button">Show more products</button>
+    </section>
 
-      <section class="catalog-section" aria-label="Product catalog">
-        <div id="productsContainer" class="products-grid" aria-live="polite"></div>
-        <button id="showMoreProducts" class="show-more" type="button">Show More Products</button>
-      </section>
+    <section class="selected-section" aria-labelledby="selectedHeading">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR PICKS</p><h2 id="selectedHeading">Selected products</h2></div>
+        <span id="selectedCount" class="count-label">0 selected</span>
+      </div>
+      <div id="selectedProductsList" class="selected-list" aria-live="polite">
+        <p class="empty-state">Choose products above to start building your routine.</p>
+      </div>
+      <div class="selected-actions">
+        <button id="clearSelection" class="button button-light" type="button">Clear all</button>
+        <button id="generateRoutine" class="button button-dark" type="button">✦ Generate my routine</button>
+      </div>
+    </section>
 
-      <section class="selected-section" aria-labelledby="selectedHeading">
-        <div class="selected-heading"><h2 id="selectedHeading">Selected Products</h2><span id="selectedCount" class="selected-count">0 selected</span></div>
-        <div id="selectedProductsList" class="selected-products" aria-live="polite"></div>
-        <div class="selection-actions">
-          <button id="clearSelection" class="clear-button" type="button">Clear all</button>
-          <button id="generateRoutine" class="generate-button" type="button"><span class="material-icons" aria-hidden="true">auto_awesome</span> Generate Routine</button>
-        </div>
-      </section>
+    <section class="chatbox" aria-labelledby="chatHeading">
+      <p class="eyebrow">YOUR BEAUTY ASSISTANT</p>
+      <h2 id="chatHeading">Let's build your routine</h2>
+      <div id="chatWindow" class="chat-window" aria-live="polite">
+        <div class="message assistant-message">Hi! Select a few products and choose <strong>Generate my routine</strong>. You can ask follow-up questions here.</div>
+      </div>
+      <form id="chatForm" class="chat-form">
+        <label class="visually-hidden" for="userInput">Ask a follow-up question</label>
+        <input id="userInput" type="text" placeholder="Ask a follow-up question…" autocomplete="off" required>
+        <button id="sendBtn" type="submit" aria-label="Send message">➤</button>
+      </form>
+      <p class="small-note" id="connectionNote">AI requests use the secure class Cloudflare Worker.</p>
+    </section>
 
-      <section class="chatbox" aria-labelledby="routineHeading">
-        <h2 id="routineHeading">About Your Routine</h2>
-        <p class="chat-intro">Get personalized advice and answers about your selected products.</p>
-        <div id="chatWindow" class="chat-window" aria-live="polite" aria-relevant="additions"></div>
-        <form id="chatForm" class="chat-form">
-          <label class="visually-hidden" for="userInput">Ask about your routine</label>
-          <input id="userInput" type="text" placeholder="Ask about your routine..." autocomplete="off" required />
-          <button id="sendBtn" type="submit" aria-label="Send message"><span class="material-icons" aria-hidden="true">send</span></button>
-        </form>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <p>Educational project • Product details from the class catalog</p>
-      <nav aria-label="Footer links"><a href="https://www.lorealparisusa.com/privacy-policy">Privacy Policy</a><a href="https://www.lorealparisusa.com/">L'Oréal Paris</a><a href="https://www.lorealparisusa.com/contact-us">Contact</a></nav>
-    </footer>
-    <script src="script.js"></script>
-  </body>
+    <footer class="site-footer">Educational project • L'Oréal product catalog</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
 </html>
